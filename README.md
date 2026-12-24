@@ -13,6 +13,8 @@ A Bronze-to-Silver ETL pipeline and interactive Streamlit dashboard for DPWH inf
 - `streamlit.py` — Interactive dashboard querying `silver.parquet` directly with DuckDB SQL and dictionary-based Streamlit charts.
 - `bronze.parquet` — Raw extracted dataset.
 - `silver.parquet` — Cleaned dataset powering the dashboard.
+- `warehouse.py` — Creates the DuckDB data warehouse using the Silver Parquet.
+- `dpwh.duckdb` - Stores the warehouse tables.
 
 ## ETL Process Documentation
 
@@ -37,25 +39,25 @@ The project uses a Star Schema design to organize the cleaned DPWH infrastructur
 
 **Central Table**
 
-- InfrastructureProject – Stores the main information for each infrastructure project, including its contract ID, description, budget, amount paid, progress, and project dates.
+- `InfrastructureProject` – Stores the main information for each infrastructure project, including its contract ID, description, budget, amount paid, progress, and project dates.
 
 **Supporting Tables**
 
-- Location – Stores the province/district and region information.
-- Category – Stores project categories and component categories.
-- Status – Stores the different project statuses.
-- Contractor – Stores contractor names.
-- DateInfo – Stores unique project dates for start and completion dates.
+- `Location` - Stores the province/district and region information.
+- `Category` - Stores project categories and component categories.
+- `Status` – Stores the different project statuses.
+- `Contractor` – Stores contractor names.
+- `DateInfo` – Stores unique project dates for start and completion dates.
 
 Schema Relationships
 
 The InfrastructureProject table serves as the center of the Star Schema. It connects to the supporting tables through matching columns:
 
-- province and region → Location
-- category and componentCategories → Category
-- status → Status
-- contractor → Contractor
-- startDate and completionDate → DateInfo
+- `province` and `region` → `Location`
+- `category` and `componentCategories` → `Category`
+- `status` → Status`
+- `contractor` → Contractor`
+- `startDate` and `completionDate` → DateInfo`
 
 **Validation**
 
