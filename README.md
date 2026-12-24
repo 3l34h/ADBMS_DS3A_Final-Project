@@ -29,7 +29,47 @@ In `transform.py`, the following cleaning steps are applied in DuckDB SQL:
   - `livestreamUrl` → `'No Livestream'`
 - Output is exported to `silver.parquet` (248,220 rows).
 
-### 3. Visualization (Streamlit Dashboard)
+### 3. Data Warehouse Design
+
+The project uses a Star Schema design to organize the cleaned DPWH infrastructure data into one central table and five supporting tables.
+
+**Tables**
+
+**Central Table**
+
+- InfrastructureProject – Stores the main information for each infrastructure project, including its contract ID, description, budget, amount paid, progress, and project dates.
+
+**Supporting Tables**
+
+- Location – Stores the province/district and region information.
+- Category – Stores project categories and component categories.
+- Status – Stores the different project statuses.
+- Contractor – Stores contractor names.
+- DateInfo – Stores unique project dates for start and completion dates.
+
+Schema Relationships
+
+The InfrastructureProject table serves as the center of the Star Schema. It connects to the supporting tables through matching columns:
+
+- province and region → Location
+- category and componentCategories → Category
+- status → Status
+- contractor → Contractor
+- startDate and completionDate → DateInfo
+
+**Validation**
+
+The table relationships were checked using DuckDB SQL.
+
+- Total infrastructure projects: 248,220
+- Unmatched locations: 0
+- Unmatched categories: 0
+- Unmatched statuses: 0
+- Unmatched contractors: 0
+- Unmatched start dates: 0
+- Unmatched completion dates: 0
+
+### 4. Visualization (Streamlit Dashboard)
 `streamlit.py` reads `silver.parquet` directly using DuckDB SQL (without Pandas) and displays three charts:
 - **Total Contracts by Region** (top 15 regions)
 - **Top 8 Contracts by Category** (horizontal bar chart for readability)
