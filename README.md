@@ -77,6 +77,9 @@ The table relationships were checked using DuckDB SQL.
 - **Top 8 Contracts by Category** (horizontal bar chart for readability)
 - **Contracts by Infrastructure Year** (line chart)
 
+**Live Dashboard:**
+`https://adbmsds3afinal-project-renpqp4wzut5yjvuvgxu8g.streamlit.app`
+
 
 ### How to Run (PowerShell)
 
