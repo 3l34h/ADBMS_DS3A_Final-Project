@@ -78,9 +78,25 @@ The table relationships were checked using DuckDB SQL.
 - **Contracts by Infrastructure Year** (line chart)
 
 
-## How to Run (PowerShell)
+### How to Run (PowerShell)
 
 1. Open the terminal in the `ADBMS_DS3A_Final-Project` folder.
-2. Run the transformation script (if rebuilding `silver.parquet`):
-   ```powershell
-   python transform.py
+2. Install the required libraries:
+
+`pip install duckdb streamlit`
+
+3. Run the extraction script to create bronze.parquet:
+
+`python extract.py`
+
+4. Run the transformation script to clean the data and create silver.parquet:
+
+`python transform.py`
+
+5. Run the warehouse script to create the DuckDB database and its six tables:
+
+`python warehouse.py`
+
+6. Run the Streamlit dashboard:
+
+`streamlit run streamlit.py`
