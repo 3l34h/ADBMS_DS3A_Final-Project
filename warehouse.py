@@ -67,16 +67,15 @@ SELECT
 FROM read_parquet('silver.parquet');
 """)
 
-# Display created tables
+# display table
 print("Data warehouse tables created successfully!")
 con.sql("SHOW TABLES").show()
 
-# Check total projects
+# total projects
 con.sql("""
 SELECT COUNT(*) AS total_projects
 FROM InfrastructureProject;
 """).show()
 
-# Close connection
 con.close()
 
