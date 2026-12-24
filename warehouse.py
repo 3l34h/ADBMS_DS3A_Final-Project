@@ -4,7 +4,7 @@ con = duckdb.connect("dpwh.duckdb")
 
 # location table
 con.execute("""
-CREATE OR REPLACE TABLE Location 
+CREATE OR REPLACE TABLE Location AS
 SELECT DISTINCT
     province,
     region
@@ -13,7 +13,7 @@ FROM read_parquet('silver.parquet');
 
 # category table
 con.execute("""
-CREATE OR REPLACE TABLE Category 
+CREATE OR REPLACE TABLE Category AS
 SELECT DISTINCT
     category,
     componentCategories
@@ -22,7 +22,7 @@ FROM read_parquet('silver.parquet');
 
 # status table
 con.execute("""
-CREATE OR REPLACE TABLE Status
+CREATE OR REPLACE TABLE Status AS
 SELECT DISTINCT
     status
 FROM read_parquet('silver.parquet');
@@ -30,7 +30,7 @@ FROM read_parquet('silver.parquet');
 
 # contractor table
 con.execute("""
-CREATE OR REPLACE TABLE Contractor 
+CREATE OR REPLACE TABLE Contractor AS
 SELECT DISTINCT
     contractor
 FROM read_parquet('silver.parquet');
@@ -38,7 +38,7 @@ FROM read_parquet('silver.parquet');
 
 # date table
 con.execute("""
-CREATE OR REPLACE TABLE DateInfo 
+CREATE OR REPLACE TABLE DateInfo AS
 SELECT DISTINCT
     startDate,
     completionDate
@@ -47,7 +47,7 @@ FROM read_parquet('silver.parquet');
 
 # project table
 con.execute("""
-CREATE OR REPLACE TABLE InfrastructureProject
+CREATE OR REPLACE TABLE InfrastructureProject AS
 SELECT
     contractId,
     description,
