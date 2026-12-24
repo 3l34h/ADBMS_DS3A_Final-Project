@@ -55,9 +55,9 @@ The InfrastructureProject table serves as the center of the Star Schema. It conn
 
 - `province` and `region` → `Location`
 - `category` and `componentCategories` → `Category`
-- `status` → Status`
-- `contractor` → Contractor`
-- `startDate` and `completionDate` → DateInfo`
+- `status` → `Status`
+- `contractor` → `Contractor`
+- `startDate` and `completionDate` → `DateInfo`
 
 **Validation**
 
