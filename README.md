@@ -31,7 +31,7 @@ In `transform.py`, the following cleaning steps are applied in DuckDB SQL:
   - `livestreamUrl` → `'No Livestream'`
 - Output is exported to `silver.parquet` (248,220 rows).
 
-### 3. Data Warehouse Design
+### 3. Data Warehouse (Gold Layer)
 
 The project uses a Star Schema design to organize the cleaned DPWH infrastructure data into one central table and five supporting tables.
 
