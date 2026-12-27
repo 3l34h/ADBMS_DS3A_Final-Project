@@ -75,7 +75,7 @@ status_data = {}
 for r in rows_status:
     status_data[r[0]] = r[1]
 
-st.bar_chart(status_data)
+st.bar_chart(status_data, horizontal=True)
 
 # Bar Chart of total project budget by region
 st.subheader("Total Project Budget by Region")
@@ -92,6 +92,6 @@ budget_data = {}
 for r in rows_budget:
     budget_data[r[0]] = r[1]
 
-st.bar_chart(budget_data)
+st.area_chart(budget_data)
 
 con.close()
