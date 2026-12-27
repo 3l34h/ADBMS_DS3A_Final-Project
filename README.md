@@ -8,13 +8,15 @@ A Bronze-to-Gold ETL pipeline and interactive Streamlit dashboard for DPWH infra
 - Eleah Jaizel Cabili
 
 ## Project Structure
+- `data/dpwh_transparency_data.csv` – Raw dataset.
 - `extract.py` — Extracts raw DPWH transparency data and saves it as `bronze.parquet`.
 - `transform.py` — Cleans the raw data using DuckDB SQL (`SELECT DISTINCT`, `SPLIT_PART`, `TRIM`, `COALESCE`) and writes `silver.parquet` (248,220 rows).
+- `warehouse.py` – Creates the DuckDB data warehouse using the Silver Parquet.
 - `streamlit.py` — Interactive dashboard querying `silver.parquet` directly with DuckDB SQL and dictionary-based Streamlit charts.
+- `requirements.txt` – Required Python libraries.
 - `bronze.parquet` — Raw extracted dataset.
-- `silver.parquet` — Cleaned dataset powering the dashboard.
-- `warehouse.py` — Creates the DuckDB data warehouse using the Silver Parquet.
-- `dpwh.duckdb` - Stores the warehouse tables.
+- `silver.parquet` — Cleaned dataset used by the dashboard and data warehouse.
+- `dpwh.duckdb` - Stores the six data warehouse tables.
 
 ## ETL Process Documentation
 
@@ -58,6 +60,8 @@ The InfrastructureProject table serves as the center of the Star Schema. It conn
 - `status` → `Status`
 - `contractor` → `Contractor`
 - `startDate` and `completionDate` → `DateInfo`
+
+These relationships were checked using DuckDB SQL joins. Use matching column values rather than formally declared foreign key constraints.
 
 **Validation**
 
