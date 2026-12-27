@@ -16,7 +16,9 @@ A Bronze-to-Gold ETL pipeline and interactive Streamlit dashboard for DPWH infra
 - `requirements.txt` – Required Python libraries.
 - `bronze.parquet` — Raw extracted dataset.
 - `silver.parquet` — Cleaned dataset used by the dashboard and data warehouse.
-- `dpwh.duckdb` - Stores the six data warehouse tables.
+- `README.md`
+
+The `dpwh.duckdb` database is generated automatically when the Streamlit application starts if it does not already exist (file too big to upload).
 
 ## ETL Process Documentation
 
@@ -76,10 +78,16 @@ The table relationships were checked using DuckDB SQL.
 - Unmatched completion dates: 0
 
 ### 4. Visualization (Streamlit Dashboard)
-`streamlit.py` reads `silver.parquet` directly using DuckDB SQL (without Pandas) and displays three charts:
+
+The `streamlit.py` script connects to the DuckDB data warehouse and retrieves information from the InfrastructureProject table using DuckDB SQL.
+
+The dashboard displays five visualizations:
+
 - **Total Contracts by Region** (top 15 regions)
 - **Top 8 Contracts by Category** (horizontal bar chart for readability)
 - **Contracts by Infrastructure Year** (line chart)
+- **Projects by Status**
+- **Total Project Budget by Region** (top 15 regions)
 
 **Live Dashboard:**
 `https://adbmsds3afinal-project-renpqp4wzut5yjvuvgxu8g.streamlit.app`
@@ -90,7 +98,7 @@ The table relationships were checked using DuckDB SQL.
 1. Open the terminal in the `ADBMS_DS3A_Final-Project` folder.
 2. Install the required libraries:
 
-`pip install duckdb streamlit`
+`pip install -r requirements.txt`
 
 3. Run the extraction script to create bronze.parquet:
 
