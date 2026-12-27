@@ -1,6 +1,6 @@
 # DPWH Infrastructure ETL & Dashboard (`ADBMS_DS3A_Final-Project`)
 
-A Bronze-to-Silver ETL pipeline and interactive Streamlit dashboard for DPWH infrastructure project data, built with Python, DuckDB SQL, and Parquet (no Pandas).
+A Bronze-to-Gold ETL pipeline and interactive Streamlit dashboard for DPWH infrastructure project data, built with Python, DuckDB SQL, and Parquet (no Pandas).
 
 ## TeamCute
 - Kirsten Roise Moog
