@@ -61,4 +61,37 @@ for r in rows_year:
 
 st.line_chart(year_data)
 
+# Pie Chart of projects by status
+st.subheader("Projects by Status")
+
+rows_status = con.execute("""
+    SELECT status, COUNT(contractId)
+    FROM InfrastructureProject
+    GROUP BY status
+    ORDER BY COUNT(contractId) DESC;
+""").fetchall()
+
+status_data = {}
+for r in rows_status:
+    status_data[r[0]] = r[1]
+
+st.bar_chart(status_data)
+
+# Bar Chart of total project budget by region
+st.subheader("Total Project Budget by Region")
+
+rows_budget = con.execute("""
+    SELECT region, SUM(budget)
+    FROM InfrastructureProject
+    GROUP BY region
+    ORDER BY SUM(budget) DESC
+    LIMIT 15;
+""").fetchall()
+
+budget_data = {}
+for r in rows_budget:
+    budget_data[r[0]] = r[1]
+
+st.bar_chart(budget_data)
+
 con.close()
