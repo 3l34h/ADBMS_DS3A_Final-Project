@@ -25,7 +25,7 @@ st.bar_chart(region_data)
 
 # Bar Chart of top 8 contract categories
 st.subheader("Top 8 Contracts by Category")
-rows_category = duckdb.sql("""
+rows_category = con.execute("""
     SELECT category, COUNT(contractId)
     FROM InfrastructureProject
     GROUP BY category
