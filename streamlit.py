@@ -1,5 +1,10 @@
 import streamlit as st
 import duckdb
+import os
+
+# create database if it does not exist kay dili maupload ang dpwh.duckdb kay dako
+if not os.path.exists("dpwh.duckdb"):
+    import warehouse
 
 # connect to data warehouse
 con = duckdb.connect("dpwh.duckdb", read_only=True)
