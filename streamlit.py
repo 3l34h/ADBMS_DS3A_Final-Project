@@ -1,6 +1,9 @@
 import streamlit as st
 import duckdb
 
+# connect to data warehouse
+con = duckdb.connect("dpwh.duckdb")
+
 st.title("DPWH Infrastructure Dashboard")
 st.markdown("Cute(Me, Kirs, Elya) dashboard for DPWH infrastructure data")
 
@@ -8,7 +11,7 @@ st.markdown("Cute(Me, Kirs, Elya) dashboard for DPWH infrastructure data")
 st.subheader("Total Contracts by Region")
 rows_region = duckdb.sql("""
     SELECT region, COUNT(contractId)
-    FROM 'silver.parquet'
+    FROM InfrastructureProject
     GROUP BY region
     ORDER BY COUNT(contractId) DESC
     LIMIT 15;
@@ -24,7 +27,7 @@ st.bar_chart(region_data)
 st.subheader("Top 8 Contracts by Category")
 rows_category = duckdb.sql("""
     SELECT category, COUNT(contractId)
-    FROM 'silver.parquet'
+    FROM InfrastructureProject
     GROUP BY category
     ORDER BY COUNT(contractId) DESC
     LIMIT 8;
@@ -39,9 +42,10 @@ st.bar_chart(category_data, horizontal=True)
 # Line Chart of contracts by year 
 
 st.subheader("Contracts by Infrastructure Year")
-rows_year = duckdb.sql("""
-    SELECT infraYear, COUNT(contractId)
-    FROM 'silver.parquet'
+rows_year = con.execute("""
+    SELECT infraYear, 
+    COUNT(contractId)
+    FROM InfrastructureProject
     GROUP BY infraYear
     ORDER BY infraYear;
 """).fetchall()
@@ -51,3 +55,5 @@ for r in rows_year:
     year_data[r[0]] = r[1]
 
 st.line_chart(year_data)
+
+con.close()
