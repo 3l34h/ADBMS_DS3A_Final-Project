@@ -2,7 +2,7 @@ import streamlit as st
 import duckdb
 
 # connect to data warehouse
-con = duckdb.connect("dpwh.duckdb")
+con = duckdb.connect("dpwh.duckdb", read_only=True)
 
 st.title("DPWH Infrastructure Dashboard")
 st.markdown("Cute(Me, Kirs, Elya) dashboard for DPWH infrastructure data")
