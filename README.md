@@ -35,7 +35,7 @@ In `transform.py`, the following cleaning steps are applied in DuckDB SQL:
 
 ### 3. Data Warehouse (Gold Layer)
 
-The project uses a Star Schema design to organize the cleaned DPWH infrastructure data into one central table and five supporting tables.
+The project uses a Star Schema design to organize the cleaned DPWH infrastructure data into one central table and five supporting tables. The Gold Layer is stored in the DuckDB database (`dpwh.duckdb`).
 
 **Tables**
 
