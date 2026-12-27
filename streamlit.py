@@ -14,7 +14,7 @@ st.markdown("Cute(Me, Kirs, Elya) dashboard for DPWH infrastructure data")
 
 # Bar Chart of total contracts by region
 st.subheader("Total Contracts by Region")
-rows_region = duckdb.sql("""
+rows_region = con.execute("""
     SELECT region, COUNT(contractId)
     FROM InfrastructureProject
     GROUP BY region
